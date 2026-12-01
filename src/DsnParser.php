@@ -17,10 +17,8 @@ class DsnParser
 
         $stringComponents = array_map(strval(...), $rawComponents);
 
-        /** @var array<string, string|int> $decodedComponents */
-        $decodedComponents = $this->parseNativeTypes(
-            array_map(rawurldecode(...), $stringComponents)
-        );
+        /** @var array<string, string> $decodedComponents */
+        $decodedComponents = array_map(rawurldecode(...), $stringComponents);
 
         return array_merge(
             $this->getPrimaryOptions($decodedComponents),
