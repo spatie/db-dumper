@@ -264,7 +264,8 @@ abstract class DbDumper
             if (isset($componentMap[$component])) {
                 $setterMethod = $componentMap[$component];
 
-                if (empty($value) || $value === 'null') {
+                // empty() is true for the string "0", which is a valid user, password or database name
+                if ((empty($value) && $value !== '0') || $value === 'null') {
                     continue;
                 }
 

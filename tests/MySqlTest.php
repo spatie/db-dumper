@@ -312,6 +312,16 @@ it('can generate the contents of a credentials file with a http connection', fun
     );
 });
 
+it('keeps the credentials of a database url as written', function (string $value) {
+    $dumper = MySql::create()
+        ->setDatabaseUrl('mysql://'.rawurlencode($value).':'.rawurlencode($value).'@hostname:3306/'.rawurlencode($value));
+
+    expect($dumper->getDbName())->toBe($value)
+        ->and($dumper->getContentsOfCredentialsFile())->toEqual(
+            '[client]' . PHP_EOL . "user = '{$value}'" . PHP_EOL . "password = '{$value}'" . PHP_EOL . "port = '3306'" . PHP_EOL . "host = 'hostname'"
+        );
+})->with(['12.50', '1e3', 'true', 'false', '0']);
+
 it('can get the name of the db', function () {
     $dbName = 'testName';
 
