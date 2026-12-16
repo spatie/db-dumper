@@ -33,6 +33,16 @@ it('can generate a dump command using a database url', function () {
     );
 });
 
+it('keeps zero credentials and database names in the dump command', function () {
+    $dumpCommand = MongoDb::create()
+        ->setDatabaseUrl('mongodb://0:0@localhost:27017/0')
+        ->getDumpCommand('dump.gz');
+
+    expect($dumpCommand)->toBe(
+        '\'mongodump\' --db 0 --archive --username \'0\' --password \'0\' --host localhost --port 27017 > "dump.gz"'
+    );
+});
+
 it('can generate a dump command with gzip compressor enabled', function () {
     $dumpCommand = MongoDb::create()
         ->setDbName('dbname')

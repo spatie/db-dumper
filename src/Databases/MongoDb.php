@@ -58,11 +58,11 @@ class MongoDb extends DbDumper
             '--archive',
         ];
 
-        if ($this->userName) {
+        if ($this->userName !== '') {
             $command[] = "--username {$quote}{$this->userName}{$quote}";
         }
 
-        if ($this->password) {
+        if ($this->password !== '') {
             $command[] = "--password {$quote}{$this->password}{$quote}";
         }
 

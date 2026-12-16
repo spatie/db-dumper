@@ -17,10 +17,8 @@ class DsnParser
 
         $stringComponents = array_map(strval(...), $rawComponents);
 
-        /** @var array<string, string|int> $decodedComponents */
-        $decodedComponents = $this->parseNativeTypes(
-            array_map(rawurldecode(...), $stringComponents)
-        );
+        /** @var array<string, string> $decodedComponents */
+        $decodedComponents = array_map(rawurldecode(...), $stringComponents);
 
         return array_merge(
             $this->getPrimaryOptions($decodedComponents),
@@ -37,7 +35,7 @@ class DsnParser
         return array_filter([
             'database' => $this->getDatabase($url),
             'host' => $url['host'] ?? null,
-            'port' => $url['port'] ?? null,
+            'port' => isset($url['port']) ? (int) $url['port'] : null,
             'username' => $url['user'] ?? null,
             'password' => $url['pass'] ?? null,
         ], static fn ($value) => ! is_null($value));
