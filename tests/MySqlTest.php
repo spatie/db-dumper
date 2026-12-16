@@ -2,6 +2,7 @@
 
 use Spatie\DbDumper\Compressors\Bzip2Compressor;
 use Spatie\DbDumper\Compressors\GzipCompressor;
+use Spatie\DbDumper\Databases\MariaDb;
 use Spatie\DbDumper\Databases\MySql;
 use Spatie\DbDumper\Exceptions\CannotSetParameter;
 use Spatie\DbDumper\Exceptions\CannotStartDump;
@@ -311,6 +312,19 @@ it('can generate the contents of a credentials file with a http connection', fun
         '[client]' . PHP_EOL . "user = 'username'" . PHP_EOL . "password = 'password'" . PHP_EOL . "port = '3306'" . PHP_EOL . "host = 'hostname'"
     );
 });
+
+it('escapes backslashes in the contents of a credentials file', function (string $dumperClass) {
+    $credentialsFileContent = $dumperClass::create()
+        ->setDbName('dbname')
+        ->setUserName('domain\user')
+        ->setPassword('pa\ss\word\\')
+        ->setHost('host\name')
+        ->getContentsOfCredentialsFile();
+
+    expect($credentialsFileContent)->toEqual(
+        '[client]' . PHP_EOL . "user = 'domain\\\\user'" . PHP_EOL . "password = 'pa\\\\ss\\\\word\\\\'" . PHP_EOL . "port = '3306'" . PHP_EOL . "host = 'host\\\\name'"
+    );
+})->with([MySql::class, MariaDb::class]);
 
 it('keeps the credentials of a database url as written', function (string $value) {
     $dumper = MySql::create()
