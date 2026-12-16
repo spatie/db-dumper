@@ -2,6 +2,16 @@
 
 All notable changes to `db-dumper` will be documented in this file
 
+## 4.2.2 - 2026-12-16
+
+MySQL and MariaDB dumps now preserve literal backslashes in usernames, passwords, and hosts. Credentials containing sequences such as `\n`, `\t`, or `\s` no longer reach the database with those sequences changed by the option-file parser.
+
+Thanks @codemaster844 for the fix in https://github.com/spatie/db-dumper/pull/252.
+
+This patch retains the database URL string handling, zero credentials, and zero-port fallback released in 4.2.1.
+
+**Full Changelog**: https://github.com/spatie/db-dumper/compare/4.2.1...4.2.2
+
 ## 4.2.1 - 2026-12-16
 
 Database URL credentials and names now retain numeric-looking strings such as `12.50`, `1e3`, `true`, `false`, and `0`, instead of converting or dropping them. MongoDB dump commands also retain usernames and passwords of `0`.
