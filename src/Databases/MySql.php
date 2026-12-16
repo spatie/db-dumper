@@ -332,13 +332,13 @@ class MySql extends DbDumper
     {
         $contents = [
             '[client]',
-            "user = '{$this->userName}'",
-            "password = '{$this->password}'",
+            "user = '".$this->escapeOptionFileValue($this->userName)."'",
+            "password = '".$this->escapeOptionFileValue($this->password)."'",
             "port = '{$this->port}'",
         ];
 
         if ($this->socket === '') {
-            $contents[] = "host = '{$this->host}'";
+            $contents[] = "host = '".$this->escapeOptionFileValue($this->host)."'";
         }
 
         if ($this->skipSsl) {
@@ -346,6 +346,15 @@ class MySql extends DbDumper
         }
 
         return implode(PHP_EOL, $contents);
+    }
+
+    /**
+     * MySQL reads \\, \s, \n, \t and other backslash sequences in option file values as escapes,
+     * so a backslash is written as \\ to keep its value.
+     */
+    protected function escapeOptionFileValue(string $value): string
+    {
+        return str_replace('\\', '\\\\', $value);
     }
 
     public function guardAgainstIncompleteCredentials(): void

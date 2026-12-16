@@ -312,6 +312,20 @@ it('can generate the contents of a credentials file with a http connection', fun
     );
 });
 
+it('escapes backslashes in the contents of a credentials file', function () {
+    // MySQL reads \s, \n, \t, \\ and similar sequences in option file values as escapes.
+    $credentialsFileContent = MySql::create()
+        ->setDbName('dbname')
+        ->setUserName('domain\user')
+        ->setPassword('pa\ss\word\\')
+        ->setHost('hostname')
+        ->getContentsOfCredentialsFile();
+
+    expect($credentialsFileContent)->toEqual(
+        '[client]' . PHP_EOL . "user = 'domain\\\\user'" . PHP_EOL . "password = 'pa\\\\ss\\\\word\\\\'" . PHP_EOL . "port = '3306'" . PHP_EOL . "host = 'hostname'"
+    );
+});
+
 it('can get the name of the db', function () {
     $dbName = 'testName';
 
