@@ -2,6 +2,16 @@
 
 All notable changes to `db-dumper` will be documented in this file
 
+## 4.2.1 - 2026-12-16
+
+Database URL credentials and names now retain numeric-looking strings such as `12.50`, `1e3`, `true`, `false`, and `0`, instead of converting or dropping them. MongoDB dump commands also retain usernames and passwords of `0`.
+
+An explicit zero port still leaves the configured or default port unchanged. Query options keep their existing type conversion.
+
+Thanks @mokshupadhyay for the fix in https://github.com/spatie/db-dumper/pull/251.
+
+**Full Changelog**: https://github.com/spatie/db-dumper/compare/4.2.0...4.2.1
+
 ## 4.2.0 - 2026-11-23
 
 SQLite dumps no longer take the writer lock for the duration of the backup. In WAL mode, applications can keep writing while the dump retains a consistent snapshot. Thanks @grafst for the fix and regression test.
@@ -10,7 +20,7 @@ This release requires PHP 8.4 or newer. PHP 8.3 is no longer supported.
 
 ### What's Changed
 
-* Bump actions/checkout from 6 to 7 by @dependabot[bot] in https://github.com/spatie/db-dumper/pull/248
+* Bump actions/checkout from 6 to 7 by @dependabot\[bot\] in https://github.com/spatie/db-dumper/pull/248
 * Test PHP 8.5 and 8.6 with Pest 5 by @freekmurze in https://github.com/spatie/db-dumper/pull/249
 * Don't hold the SQLite write lock during a dump by @grafst in https://github.com/spatie/db-dumper/pull/250
 
@@ -24,8 +34,8 @@ This release requires PHP 8.4 or newer. PHP 8.3 is no longer supported.
 
 ### What's Changed
 
-* Bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot[bot] in https://github.com/spatie/db-dumper/pull/244
-* Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot[bot] in https://github.com/spatie/db-dumper/pull/245
+* Bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot\[bot\] in https://github.com/spatie/db-dumper/pull/244
+* Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot\[bot\] in https://github.com/spatie/db-dumper/pull/245
 * Fix grammar in DumpFailed exception message by @Warbs816 in https://github.com/spatie/db-dumper/pull/246
 
 ### New Contributors
@@ -87,14 +97,14 @@ This release requires PHP 8.4 or newer. PHP 8.3 is no longer supported.
 
 ### What's Changed
 
-* Bump dependabot/fetch-metadata from 2.3.0 to 2.4.0 by @dependabot[bot] in https://github.com/spatie/db-dumper/pull/221
+* Bump dependabot/fetch-metadata from 2.3.0 to 2.4.0 by @dependabot\[bot\] in https://github.com/spatie/db-dumper/pull/221
 * Update issue template by @AlexVanderbist in https://github.com/spatie/db-dumper/pull/224
 * refactor: combine string replacements in PostgreSQL escape method by @Ayoub-Mabrouk in https://github.com/spatie/db-dumper/pull/229
 * refactor: optimize empty value check in configureFromDatabaseUrl by @Ayoub-Mabrouk in https://github.com/spatie/db-dumper/pull/230
 * refactor: use PHP_OS_FAMILY for Windows detection by @Ayoub-Mabrouk in https://github.com/spatie/db-dumper/pull/231
 * Added Symfony 8 support to all symfony/* packages. by @thecaliskan in https://github.com/spatie/db-dumper/pull/232
-* Bump actions/checkout from 4 to 6 by @dependabot[bot] in https://github.com/spatie/db-dumper/pull/233
-* Bump stefanzweifel/git-auto-commit-action from 5 to 7 by @dependabot[bot] in https://github.com/spatie/db-dumper/pull/225
+* Bump actions/checkout from 4 to 6 by @dependabot\[bot\] in https://github.com/spatie/db-dumper/pull/233
+* Bump stefanzweifel/git-auto-commit-action from 5 to 7 by @dependabot\[bot\] in https://github.com/spatie/db-dumper/pull/225
 
 **Full Changelog**: https://github.com/spatie/db-dumper/compare/3.8.0...3.8.1
 
@@ -189,7 +199,7 @@ This release requires PHP 8.4 or newer. PHP 8.3 is no longer supported.
 
 * Bump stefanzweifel/git-auto-commit-action from 4 to 5 by @dependabot in https://github.com/spatie/db-dumper/pull/201
 * Bump actions/checkout from 3 to 4 by @dependabot in https://github.com/spatie/db-dumper/pull/200
-* [3.x] Ensure port is a string when creating credentials file for Postgres by @RVxLab in https://github.com/spatie/db-dumper/pull/203
+* \[3.x\] Ensure port is a string when creating credentials file for Postgres by @RVxLab in https://github.com/spatie/db-dumper/pull/203
 
 ### New Contributors
 
