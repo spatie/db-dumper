@@ -35,7 +35,7 @@ class DsnParser
         return array_filter([
             'database' => $this->getDatabase($url),
             'host' => $url['host'] ?? null,
-            'port' => $url['port'] ?? null,
+            'port' => isset($url['port']) ? (int) $url['port'] : null,
             'username' => $url['user'] ?? null,
             'password' => $url['pass'] ?? null,
         ], static fn ($value) => ! is_null($value));

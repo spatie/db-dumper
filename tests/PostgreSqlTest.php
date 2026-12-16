@@ -32,6 +32,18 @@ it('can generate a dump command using a database url', function () {
     expect($dumpCommand)->toEqual('\'pg_dump\' -U "username" -h hostname -p 5432 > "dump.sql"');
 });
 
+it('keeps the configured port when a database url specifies zero', function (string $url) {
+    $dumpCommand = PostgreSql::create()
+        ->setPort(6543)
+        ->setDatabaseUrl($url)
+        ->getDumpCommand('dump.sql');
+
+    expect($dumpCommand)->toBe('\'pg_dump\' -U "username" -h hostname -p 6543 > "dump.sql"');
+})->with([
+    'postgres://username:password@hostname:0/dbname',
+    'postgres://username:password@hostname/dbname?port=0',
+]);
+
 it('can generate a dump command with gzip compressor enabled', function () {
     $dumpCommand = PostgreSql::create()
         ->setDbName('dbname')
