@@ -35,7 +35,7 @@ it('can generate a dump command excluding sandbox mode', function () {
         ->getDumpCommand('dump.sql', 'credentials.txt');
 
     expect($dumpCommand)->toEqual(
-        '\'mariadb-dump\' --defaults-extra-file="credentials.txt" --skip-comments --extended-insert dbname|tail +2 > "dump.sql"'
+        '(((\'mariadb-dump\' --defaults-extra-file="credentials.txt" --skip-comments --extended-insert dbname; echo $? >&3) | (tail +2 > "dump.sql"; echo $? >&3)) 3>&1) | (x=0; while read y; do [ $y = 0 ] || x=$y; done; exit $x)'
     );
 });
 
@@ -71,7 +71,7 @@ it('can generate a dump command with gzip compressor enabled', function () {
         ->getDumpCommand('dump.sql', 'credentials.txt');
 
     expect($dumpCommand)->toEqual(
-        '((((\'mariadb-dump\' --defaults-extra-file="credentials.txt" --skip-comments --extended-insert dbname; echo $? >&3) | gzip > "dump.sql") 3>&1) | (read x; exit $x))'
+        '(((\'mariadb-dump\' --defaults-extra-file="credentials.txt" --skip-comments --extended-insert dbname; echo $? >&3) | (gzip > "dump.sql"; echo $? >&3)) 3>&1) | (x=0; while read y; do [ $y = 0 ] || x=$y; done; exit $x)'
     );
 });
 
@@ -84,7 +84,7 @@ it('can generate a dump command with bzip2 compressor enabled', function () {
         ->getDumpCommand('dump.sql', 'credentials.txt');
 
     expect($dumpCommand)->toEqual(
-        '((((\'mariadb-dump\' --defaults-extra-file="credentials.txt" --skip-comments --extended-insert dbname; echo $? >&3) | bzip2 > "dump.sql") 3>&1) | (read x; exit $x))'
+        '(((\'mariadb-dump\' --defaults-extra-file="credentials.txt" --skip-comments --extended-insert dbname; echo $? >&3) | (bzip2 > "dump.sql"; echo $? >&3)) 3>&1) | (x=0; while read y; do [ $y = 0 ] || x=$y; done; exit $x)'
     );
 });
 

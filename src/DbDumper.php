@@ -279,30 +279,51 @@ abstract class DbDumper
         }
     }
 
-    protected function getCompressCommand(string $command, string $dumpFile): string
+    /**
+     * Commands the dump is piped through before it is compressed or written.
+     *
+     * @return array<int, string>
+     */
+    protected function getOutputFilters(): array
     {
-        $compressCommand = $this->compressor?->useCommand() ?? '';
-
-        if ($this->isWindows()) {
-            return "{$command} | {$compressCommand} > {$dumpFile}";
-        }
-
-        return "(((({$command}; echo \$? >&3) | {$compressCommand} > {$dumpFile}) 3>&1) | (read x; exit \$x))";
+        return [];
     }
 
     protected function redirectCommandOutput(string $command, string $dumpFile): string
     {
         $dumpFile = '"' . addcslashes($dumpFile, '\\"') . '"';
 
+        $commands = [$command, ...$this->getOutputFilters()];
+
         if ($this->compressor) {
-            return $this->getCompressCommand($command, $dumpFile);
+            $commands[] = $this->compressor->useCommand();
         }
 
-        if ($this->appendMode) {
-            return $command . ' >> ' . $dumpFile;
+        $redirect = $this->appendMode && ! $this->compressor ? '>>' : '>';
+
+        $commands[] = array_pop($commands) . " {$redirect} {$dumpFile}";
+
+        if (count($commands) === 1 || $this->isWindows()) {
+            return implode(' | ', $commands);
         }
 
-        return $command . ' > ' . $dumpFile;
+        return $this->pipeCommands($commands);
+    }
+
+    /**
+     * A shell only returns the exit code of the last command of a pipe. Here every command
+     * reports its own exit code, so the dump also fails when an earlier command fails.
+     *
+     * @param array<int, string> $commands
+     */
+    protected function pipeCommands(array $commands): string
+    {
+        $pipe = implode(' | ', array_map(
+            fn (string $command) => "({$command}; echo \$? >&3)",
+            $commands,
+        ));
+
+        return "(({$pipe}) 3>&1) | (x=0; while read y; do [ \$y = 0 ] || x=\$y; done; exit \$x)";
     }
 
     protected function determineQuote(): string

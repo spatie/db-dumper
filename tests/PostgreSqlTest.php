@@ -53,7 +53,7 @@ it('can generate a dump command with gzip compressor enabled', function () {
         ->getDumpCommand('dump.sql');
 
     expect($dumpCommand)->toEqual(
-        '((((\'pg_dump\' -U "username" -h localhost -p 5432; echo $? >&3) | gzip > "dump.sql") 3>&1) | (read x; exit $x))'
+        '(((\'pg_dump\' -U "username" -h localhost -p 5432; echo $? >&3) | (gzip > "dump.sql"; echo $? >&3)) 3>&1) | (x=0; while read y; do [ $y = 0 ] || x=$y; done; exit $x)'
     );
 });
 
@@ -65,7 +65,7 @@ it('can generate a dump command with bzip2 compressor enabled', function () {
         ->useCompressor(new Bzip2Compressor())
         ->getDumpCommand('dump.sql');
 
-    $expected = '((((\'pg_dump\' -U "username" -h localhost -p 5432; echo $? >&3) | bzip2 > "dump.sql") 3>&1) | (read x; exit $x))';
+    $expected = '(((\'pg_dump\' -U "username" -h localhost -p 5432; echo $? >&3) | (bzip2 > "dump.sql"; echo $? >&3)) 3>&1) | (x=0; while read y; do [ $y = 0 ] || x=$y; done; exit $x)';
 
     expect($dumpCommand)->toEqual($expected);
 });

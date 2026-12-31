@@ -50,7 +50,7 @@ it('can generate a dump command with gzip compressor enabled', function () {
         ->getDumpCommand('dbname.gz');
 
     expect($dumpCommand)->toEqual(
-        '((((\'mongodump\' --db dbname --archive --host localhost --port 27017; echo $? >&3) | gzip > "dbname.gz") 3>&1) | (read x; exit $x))'
+        '(((\'mongodump\' --db dbname --archive --host localhost --port 27017; echo $? >&3) | (gzip > "dbname.gz"; echo $? >&3)) 3>&1) | (x=0; while read y; do [ $y = 0 ] || x=$y; done; exit $x)'
     );
 });
 
@@ -61,7 +61,7 @@ it('can generate a dump command with bzip2 compressor enabled', function () {
         ->getDumpCommand('dbname.bz2');
 
     expect($dumpCommand)->toEqual(
-        '((((\'mongodump\' --db dbname --archive --host localhost --port 27017; echo $? >&3) | bzip2 > "dbname.bz2") 3>&1) | (read x; exit $x))'
+        '(((\'mongodump\' --db dbname --archive --host localhost --port 27017; echo $? >&3) | (bzip2 > "dbname.bz2"; echo $? >&3)) 3>&1) | (x=0; while read y; do [ $y = 0 ] || x=$y; done; exit $x)'
     );
 });
 

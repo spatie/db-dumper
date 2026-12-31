@@ -17,7 +17,7 @@ class MariaDb extends MySql
             "--defaults-extra-file=\"{$temporaryCredentialsFile}\"",
         ];
 
-        $finalDumpCommand = $this->getCommonDumpCommand($command) . $this->determineSandboxMode();
+        $finalDumpCommand = $this->getCommonDumpCommand($command);
 
         return $this->redirectCommandOutput($finalDumpCommand, $dumpFile);
     }
@@ -29,9 +29,16 @@ class MariaDb extends MySql
         return $this;
     }
 
-    protected function determineSandboxMode(): string
+    /** @return array<int, string> */
+    protected function getOutputFilters(): array
     {
-        // allow mariadb/MySQL compatability: https://mariadb.org/mariadb-dump-file-compatibility-change/
-        return $this->withSandboxMode ? '' : '|tail +2';
+        $filters = parent::getOutputFilters();
+
+        if (! $this->withSandboxMode) {
+            // allow mariadb/MySQL compatability: https://mariadb.org/mariadb-dump-file-compatibility-change/
+            $filters[] = 'tail +2';
+        }
+
+        return $filters;
     }
 }
