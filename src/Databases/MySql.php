@@ -318,14 +318,17 @@ class MySql extends DbDumper
             $command[] = $extraOptionAfterDbName;
         }
 
-        $finalDumpCommand = implode(' ', $command);
+        return implode(' ', $command);
+    }
 
-        if ($this->skipAutoIncrement) {
-            $sedCommand = "sed 's/ AUTO_INCREMENT=[0-9]*\b//'";
-            $finalDumpCommand .= " | {$sedCommand}";
+    /** @return array<int, string> */
+    protected function getOutputFilters(): array
+    {
+        if (! $this->skipAutoIncrement) {
+            return [];
         }
 
-        return $finalDumpCommand;
+        return ["sed 's/ AUTO_INCREMENT=[0-9]*\b//'"];
     }
 
     public function getContentsOfCredentialsFile(): string

@@ -48,8 +48,8 @@ it('can generate a dump command with gzip compressor enabled', function () {
         ->getDumpCommand('dump.sql');
 
     expect($dumpCommand)->toEqual(
-        '((((echo \'BEGIN;
-.dump\' | \'sqlite3\' --bail \'dbname.sqlite\'; echo $? >&3) | gzip > "dump.sql") 3>&1) | (read x; exit $x))'
+        '(((echo \'BEGIN;
+.dump\' | \'sqlite3\' --bail \'dbname.sqlite\'; echo $? >&3) | (gzip > "dump.sql"; echo $? >&3)) 3>&1) | (x=0; while read y; do [ $y = 0 ] || x=$y; done; exit $x)'
     );
 });
 
@@ -60,8 +60,8 @@ it('can generate a dump command with bzip2 compressor enabled', function () {
         ->getDumpCommand('dump.sql');
 
     expect($dumpCommand)->toEqual(
-        '((((echo \'BEGIN;
-.dump\' | \'sqlite3\' --bail \'dbname.sqlite\'; echo $? >&3) | bzip2 > "dump.sql") 3>&1) | (read x; exit $x))'
+        '(((echo \'BEGIN;
+.dump\' | \'sqlite3\' --bail \'dbname.sqlite\'; echo $? >&3) | (bzip2 > "dump.sql"; echo $? >&3)) 3>&1) | (x=0; while read y; do [ $y = 0 ] || x=$y; done; exit $x)'
     );
 });
 
